@@ -2083,7 +2083,7 @@ function renderRates(d){
   if (body && d.live) body.innerHTML = d.live.map(r => `
     <div class="br-row">
       <div class="br-name">${r.name}<small>${unitOf(r)}</small></div>
-      ${cell(r.sell, r.sellD, "sell-side", /^골드바/.test(r.name) ? "(부가세 미포함)" : "")}
+      ${cell(r.sell, r.sellD, "sell-side", /^(골드바|실버바|은)/.test(r.name) ? "(부가세 미포함)" : "")}
       ${cell(r.buy,  r.buyD,  "sell")}
     </div>`).join("");
 
