@@ -720,6 +720,8 @@ section{padding:88px 0;position:relative;z-index:1}
 .br-cell .d.up{color:#C0453A}
 .br-cell .d.dn{color:#2F6FA8}
 .br-cell .d.eq{color:#8C7E64}
+/* 골드바 「내가 살 때」(우리 판매가) 숫자 밑 작은 글자 (사장님 2026-12-18 「골드바 판매하는 금액에 그밑에 (부가세 미포함)」 · renderRates) */
+.br-cell .vat{font-size:clamp(10px,1.1vw,12px);font-weight:500;color:#5A4E3C;margin-top:2px;letter-spacing:0;line-height:1.2}
 
 /* ═══ 제품별 매입시세 — 투명 표 ═══ */
 /* 액자 프레임 */
@@ -2056,12 +2058,12 @@ function delta(v){
   if (v < 0)  return `<div class="d dn">▼ ${won(-v)}</div>`;
   return `<div class="d eq">－</div>`;
 }
-function cell(price, d, cls){
+function cell(price, d, cls, note){
   /* 🔴 `== null` 로 둡니다 (=== 아닙니다) — 키가 아예 빠져 undefined 로 오는 경우도
      「제품시세적용」 으로 그려야 합니다. === null 이면 그때 won() 이 그 자리에서 터지고,
      그 예외를 loadRates 의 catch 가 조용히 삼켜 손님이 옛 예비 시세를 보게 됩니다. */
   if (price == null) return `<div class="br-cell ${cls}"><div class="p txt">제품시세적용</div></div>`;
-  return `<div class="br-cell ${cls}"><div class="p">${won(price)}</div>${delta(d)}</div>`;
+  return `<div class="br-cell ${cls}"><div class="p">${won(price)}</div>${note ? `<div class="vat">${note}</div>` : ""}${delta(d)}</div>`;
 }
 
 function renderRates(d){
@@ -2081,7 +2083,7 @@ function renderRates(d){
   if (body && d.live) body.innerHTML = d.live.map(r => `
     <div class="br-row">
       <div class="br-name">${r.name}<small>${unitOf(r)}</small></div>
-      ${cell(r.sell, r.sellD, "sell-side")}
+      ${cell(r.sell, r.sellD, "sell-side", /^골드바/.test(r.name) ? "(부가세 미포함)" : "")}
       ${cell(r.buy,  r.buyD,  "sell")}
     </div>`).join("");
 
